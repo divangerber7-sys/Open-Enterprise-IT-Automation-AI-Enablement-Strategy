@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACG · Enterprise IT Automation & AI Enablement Strategy</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=GeistMono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════════════
+   DESIGN: Near-Future Signal — Technical Luminescence
+   Concept: The document you hand to a board that hasn't yet decided
+   whether AI is real. After reading it, they know it is.
+
+   Pure obsidian black with electric violet (#7C3AED) as the primary
+   signal colour — chosen to feel neither "corporate blue" nor
+   "startup green." It reads: considered, precise, and ahead of time.
+
+   Instrument Serif for philosophical statements and section titles.
+   Onest for all operational text — modern, geometric, readable.
+   GeistMono for all data, code, and precision metrics.
+
+   Layout: Asymmetric column grids that break the institutional grid
+   while remaining completely legible. Each chapter has a distinct
+   visual signature. No two sections feel the same.
+═══════════════════════════════════════════════════════════════════ */
+.portfolio-disclaimer{position:sticky;top:0;z-index:9999;width:100%;background:#7A1F1F;color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;padding:10px 16px;box-sizing:border-box;text-align:center;border-bottom:3px solid #4a1212}
+.portfolio-disclaimer strong{font-weight:700}
+.portfolio-disclaimer a{color:#ffffff;text-decoration:underline;font-weight:700}
+@media (max-width:640px){.portfolio-disclaimer{font-size:12px;padding:10px 12px}}
+
+:root {
+  /* Core palette */
+  --obsidian:  #040508;
+  --void:      #07080D;
+  --deep:      #0B0C14;
+  --surface:   #10111C;
+  --card:      #141624;
+  --card2:     #191B2E;
+  --raised:    #1E2038;
+
+  /* Violet — primary signal */
+  --violet:    #7C3AED;
+  --violet2:   #9B5FF5;
+  --violet3:   #C4A0FA;
+  --violet4:   #E9D9FD;
+  --vio-l:     rgba(124,58,237,0.16);
+  --vio-ll:    rgba(124,58,237,0.07);
+  --vio-b:     rgba(124,58,237,0.25);
+  --vio-glow:  rgba(124,58,237,0.4);
+
+  /* Cyan — secondary signal */
+  --cyan:      #06B6D4;
+  --cyan2:     #22D3EE;
+  --cyan3:     #A5F3FC;
+  --cya-l:     rgba(6,182,212,0.14);
+  --cya-b:     rgba(6,182,212,0.25);
+
+  /* Green — achieved/active states */
+  --green:     #059669;
+  --green2:    #10B981;
+  --green3:    #6EE7B7;
+  --gre-l:     rgba(5,150,105,0.14);
+
+  /* Amber — in-progress/caution */
+  --amber:     #D97706;
+  --amber2:    #F59E0B;
+  --amber3:    #FCD34D;
+  --amb-l:     rgba(217,119,6,0.14);
+
+  /* Rose — risk/critical */
+  --rose:      #BE123C;
+  --rose2:     #F43F5E;
+  --rose3:     #FDA4AF;
+  --ros-l:     rgba(190,18,60,0.14);
+
+  /* Text */
+  --text:      #E8E8F0;
+  --text2:     #8890B0;
+  --text3:     #4A5070;
+  --text4:     #282A40;
+
+  /* Borders */
+  --border:    rgba(232,232,240,0.07);
+  --border2:   rgba(232,232,240,0.04);
+  --border3:   rgba(124,58,237,0.15);
+
+  /* Fonts */
+  --display:   'Instrument Serif', Georgia, serif;
+  --body:      'Onest', 'Inter', system-ui, sans-serif;
+  --mono:      'GeistMono', 'Fira Code', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 14px; scroll-behavior: smooth; }
+
+body {
+  background: var(--obsidian);
+  color: var(--text);
+  font-family: var(--body);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── SIGNAL NOISE BG ─────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 1200px 600px at 100% 0%, rgba(124,58,237,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse 800px 400px at 0% 100%, rgba(6,182,212,0.07) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* ── SCAN-LINE OVERLAY ───────────────────────────── */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(124,58,237,0.012) 3px,
+      rgba(124,58,237,0.012) 4px
+    );
+  pointer-events: none;
+}
+
+.shell { position: relative; z-index: 1; }
+
+/* ══════════════════════════════════════════════════
+   OPENING — Full-width signal banner
+══════════════════════════════════════════════════ */
+.signal-banner {
+  min-height: 100vh; display: flex; flex-direction: column;
+  border-bottom: 1px solid var(--vio-b);
+  position: relative; overflow: hidden;
+  padding: 0 3.5rem;
+}
+
+/* Circuit trace lines */
+.signal-banner::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(90deg, var(--border3) 1px, transparent 1px),
+    linear-gradient(var(--border3) 1px, transparent 1px);
+  background-size: 80px 80px;
+  opacity: 0.4; pointer-events: none;
+}
+
+.sb-top {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.8rem 0; border-bottom: 1px solid var(--border); flex-shrink: 0;
+  position: relative; z-index: 1;
+}
+.sb-org { font-family: var(--mono); font-size: 0.58rem; color: var(--text3); letter-spacing: 0.14em; text-transform: uppercase; }
+.sb-right { display: flex; align-items: center; gap: 1rem; }
+.sb-badge {
+  font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.08em;
+  padding: 0.28rem 0.9rem; border: 1px solid var(--vio-b);
+  background: var(--vio-ll); color: var(--violet3);
+}
+.pulse-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--violet2); animation: pulse 2s ease infinite; }
+@keyframes pulse { 0%,100%{opacity:1;box-shadow:0 0 0 0 var(--vio-glow)} 50%{opacity:0.5;box-shadow:0 0 0 4px transparent} }
+
+.sb-center { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 4rem 0; position: relative; z-index: 1; }
+
+.sb-kicker {
+  font-family: var(--mono); font-size: 0.6rem; color: var(--violet2);
+  letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1.4rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.sb-kicker::before { content: ''; width: 32px; height: 1px; background: var(--violet2); }
+
+.sb-headline {
+  font-family: var(--display); font-style: italic;
+  font-size: clamp(3.5rem, 8vw, 9rem);
+  line-height: 0.9; color: var(--text); margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+.sb-headline .accent { color: var(--violet2); font-style: normal; }
+.sb-headline .indent { padding-left: 5rem; display: block; }
+
+.sb-rule { height: 1px; background: linear-gradient(90deg, var(--violet2), transparent); margin: 2rem 0; max-width: 600px; }
+
+.sb-statement {
+  font-family: var(--body); font-size: 1rem; color: var(--text2);
+  max-width: 680px; line-height: 1.75; font-weight: 300;
+}
+
+.sb-bottom {
+  display: grid; grid-template-columns: repeat(5,1fr);
+  gap: 0; border-top: 1px solid var(--border); flex-shrink: 0;
+  position: relative; z-index: 1;
+}
+.sb-stat {
+  padding: 1.4rem 1.2rem; border-right: 1px solid var(--border);
+  transition: background 0.2s;
+}
+.sb-stat:last-child { border-right: none; }
+.sb-stat:hover { background: var(--vio-ll); }
+.sb-stat-l { font-family: var(--mono); font-size: 0.5rem; color: var(--text3); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.4rem; }
+.sb-stat-v { font-family: var(--display); font-style: italic; font-size: 2.2rem; color: var(--violet3); line-height: 1; margin-bottom: 0.2rem; }
+.sb-stat-m { font-family: var(--mono); font-size: 0.52rem; color: var(--text3); }
+
+/* ══════════════════════════════════════════════════
+   NAV — Terminal-style
+══════════════════════════════════════════════════ */
+.term-nav {
+  background: rgba(4,5,8,0.95); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border3);
+  position: sticky; top: 0; z-index: 200;
+  overflow-x: auto; scrollbar-width: none; padding: 0 3.5rem;
+}
+.term-nav::-webkit-scrollbar { display: none; }
+.tn-inner { max-width: 1600px; margin: 0 auto; display: flex; align-items: center; }
+.tn-prompt {
+  font-family: var(--mono); font-size: 0.6rem; color: var(--violet2);
+  letter-spacing: 0.08em; padding-right: 1.5rem;
+  border-right: 1px solid var(--border); margin-right: 0.5rem; white-space: nowrap;
+  flex-shrink: 0;
+}
+.nb {
+  font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 0.9rem 1rem;
+  border: none; background: transparent; color: var(--text3);
+  cursor: pointer; border-bottom: 1px solid transparent; margin-bottom: -1px;
+  transition: color 0.2s; white-space: nowrap; flex-shrink: 0;
+}
+.nb:hover { color: var(--text2); }
+.nb.active { color: var(--violet2); border-bottom-color: var(--violet); }
+.nb-ix { font-size: 0.48rem; opacity: 0.5; margin-right: 0.3rem; }
+
+/* ══════════════════════════════════════════════════
+   TAB PANELS
+══════════════════════════════════════════════════ */
+.tab { display: none; }
+.tab.active { display: block; animation: tab-emerge 0.3s ease; }
+@keyframes tab-emerge { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:translateY(0)} }
+
+/* ══════════════════════════════════════════════════
+   LAYOUT SYSTEM
+══════════════════════════════════════════════════ */
+.canvas { max-width: 1600px; margin: 0 auto; padding: 3.5rem 3.5rem; }
+.canvas.wide { padding: 0; max-width: 100%; }
+
+.g { display: grid; gap: 1rem; }
+.g2 { grid-template-columns: 1fr 1fr; }
+.g3 { grid-template-columns: repeat(3,1fr); }
+.g4 { grid-template-columns: repeat(4,1fr); }
+.g21{ grid-template-columns: 2fr 1fr; }
+.g12{ grid-template-columns: 1fr 2fr; }
+.g13{ grid-template-columns: 1fr 3fr; }
+.g31{ grid-template-columns: 3fr 1fr; }
+
+.sp  { margin-bottom: 1.2rem; }
+.sp2 { margin-bottom: 2.2rem; }
+.dv  { height: 1px; background: var(--border); margin: 1.4rem 0; }
+.dv-v{ height: 1px; background: linear-gradient(90deg,var(--violet),transparent); margin: 1.4rem 0; }
+
+/* ══════════════════════════════════════════════════
+   CHAPTER HEADER
+══════════════════════════════════════════════════ */
+.ch {
+  padding: 3rem 3.5rem 2rem;
+  border-bottom: 1px solid var(--border);
+  max-width: 1600px; margin: 0 auto;
+}
+.ch-kicker {
+  font-family: var(--mono); font-size: 0.56rem; color: var(--violet2);
+  letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 0.5rem;
+  display: flex; align-items: center; gap: 0.8rem;
+}
+.ch-kicker::before { content: ''; width: 24px; height: 1px; background: var(--violet2); }
+.ch-title {
+  font-family: var(--display); font-style: italic;
+  font-size: clamp(2rem, 4vw, 4rem);
+  color: var(--text); line-height: 1.0; letter-spacing: -0.01em;
+  margin-bottom: 0.6rem;
+}
+.ch-title .acc { color: var(--violet2); font-style: normal; }
+.ch-sub { font-family: var(--body); font-size: 0.82rem; color: var(--text2); max-width: 720px; line-height: 1.7; font-weight: 300; }
+
+/* ══════════════════════════════════════════════════
+   CARD SYSTEM
+══════════════════════════════════════════════════ */
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  padding: 1.4rem; position: relative; overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+  border-radius: 4px;
+}
+.card:hover { border-color: var(--border3); transform: translateY(-1px); }
+.card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--accent, var(--violet));
+}
+.c-label { font-family: var(--mono); font-size: 0.52rem; color: var(--text3); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.5rem; }
+.c-value { font-family: var(--display); font-style: italic; font-size: 2.8rem; line-height: 1; margin-bottom: 0.2rem; }
+.c-meta  { font-family: var(--mono); font-size: 0.58rem; color: var(--text2); }
+.c-delta { display: inline-flex; font-family: var(--mono); font-size: 0.56rem; font-weight: 600; padding: 0.12rem 0.45rem; margin-top: 0.5rem; border-radius: 3px; }
+.cd-g { background: var(--gre-l); color: var(--green3); }
+.cd-a { background: var(--amb-l); color: var(--amber3); }
+.cd-v { background: var(--vio-l); color: var(--violet3); }
+
+/* ══════════════════════════════════════════════════
+   PANEL
+══════════════════════════════════════════════════ */
+.panel { background: var(--card); border: 1px solid var(--border); overflow: hidden; border-radius: 6px; }
+.ph { display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 1.2rem; border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.01); }
+.ph-t { font-family: var(--body); font-weight: 700; font-size: 0.82rem; color: var(--text); }
+.ph-b { font-family: var(--mono); font-size: 0.52rem; color: var(--text3); padding: 0.12rem 0.45rem; border: 1px solid var(--border); border-radius: 20px; letter-spacing: 0.06em; }
+.pb { padding: 1.1rem 1.2rem; }
+
+/* ══════════════════════════════════════════════════
+   TABLE
+══════════════════════════════════════════════════ */
+.dt { width: 100%; border-collapse: collapse; }
+.dt th { font-family: var(--mono); font-size: 0.52rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text3); padding: 0.6rem 0.9rem; text-align: left; border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.01); }
+.dt td { padding: 0.72rem 0.9rem; font-size: 0.72rem; color: var(--text2); border-bottom: 1px solid var(--border2); vertical-align: middle; }
+.dt tr:last-child td { border-bottom: none; }
+.dt tr:hover td { background: var(--vio-ll); }
+.td-p { color: var(--text); font-weight: 600; }
+.td-m { font-family: var(--mono); font-size: 0.65rem; }
+
+/* ══════════════════════════════════════════════════
+   TAGS
+══════════════════════════════════════════════════ */
+.tag { display: inline-flex; font-family: var(--mono); font-size: 0.5rem; font-weight: 600; letter-spacing: 0.07em; padding: 0.15rem 0.5rem; border: 1px solid; border-radius: 3px; }
+.t-v { background: var(--vio-l);  color: var(--violet3); border-color: var(--vio-b); }
+.t-c { background: var(--cya-l);  color: var(--cyan3);   border-color: var(--cya-b); }
+.t-g { background: var(--gre-l);  color: var(--green3);  border-color: rgba(5,150,105,0.25); }
+.t-a { background: var(--amb-l);  color: var(--amber3);  border-color: rgba(217,119,6,0.25); }
+.t-r { background: var(--ros-l);  color: var(--rose3);   border-color: rgba(190,18,60,0.25); }
+
+/* ══════════════════════════════════════════════════
+   AUTOMATION PROGRESS
+══════════════════════════════════════════════════ */
+.auto-bar { margin-bottom: 1rem; }
+.auto-bar:last-child { margin-bottom: 0; }
+.ab-meta { display: flex; justify-content: space-between; margin-bottom: 0.28rem; }
+.ab-label { font-size: 0.72rem; color: var(--text2); }
+.ab-val   { font-family: var(--mono); font-size: 0.68rem; color: var(--text3); }
+.ab-track { height: 8px; background: rgba(255,255,255,0.05); border-radius: 0; position: relative; }
+.ab-fill  { height: 100%; border-radius: 0; transition: width 1.2s cubic-bezier(0.4,0,0.2,1); position: relative; }
+.ab-fill::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 3px; background: rgba(255,255,255,0.6); border-radius: 0 2px 2px 0; }
+.ab-target { position: absolute; top: -3px; bottom: -3px; width: 1px; background: rgba(255,255,255,0.2); }
+
+/* ══════════════════════════════════════════════════
+   AUTOMATION WAVE VISUAL (CSS-drawn)
+══════════════════════════════════════════════════ */
+.automation-wave {
+  position: relative; padding: 2rem 0; overflow: hidden;
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  margin-bottom: 2rem;
+}
+.wave-label { font-family: var(--mono); font-size: 0.5rem; color: var(--text3); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem; }
+.wave-nodes {
+  display: flex; align-items: center; gap: 0; position: relative;
+}
+.wave-node {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+  position: relative;
+}
+.wave-node::before {
+  content: ''; position: absolute; top: 22px; left: calc(50% + 24px); right: calc(-50% + 24px);
+  height: 2px; background: linear-gradient(90deg, var(--violet), var(--cyan));
+  z-index: 0;
+}
+.wave-node:last-child::before { display: none; }
+.wn-circle {
+  width: 48px; height: 48px; border-radius: 50%; border: 2px solid;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; position: relative; z-index: 1;
+  transition: box-shadow 0.3s;
+}
+.wn-circle:hover { box-shadow: 0 0 20px var(--vio-glow); }
+.wn-active { border-color: var(--violet2); background: var(--vio-l); }
+.wn-build  { border-color: var(--amber); background: var(--amb-l); }
+.wn-future { border-color: var(--text3); background: rgba(255,255,255,0.03); }
+.wn-title  { font-family: var(--body); font-size: 0.68rem; font-weight: 600; color: var(--text); text-align: center; }
+.wn-sub    { font-family: var(--mono); font-size: 0.52rem; color: var(--text3); text-align: center; letter-spacing: 0.04em; }
+.wn-year   { font-family: var(--mono); font-size: 0.5rem; color: var(--violet2); padding: 0.15rem 0.5rem; border: 1px solid var(--border3); background: var(--vio-ll); border-radius: 2px; text-align: center; }
+
+/* ══════════════════════════════════════════════════
+   PROCESS CARD (AI Capability)
+══════════════════════════════════════════════════ */
+.ai-cap {
+  background: var(--card2); border: 1px solid var(--border);
+  padding: 1.4rem; border-radius: 6px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  position: relative; overflow: hidden;
+}
+.ai-cap:hover { border-color: var(--vio-b); box-shadow: 0 0 30px var(--vio-ll); }
+.ai-cap::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, var(--vio-ll), transparent); pointer-events: none; }
+.aic-phase { font-family: var(--mono); font-size: 0.5rem; color: var(--violet2); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.4rem; }
+.aic-icon  { font-size: 1.8rem; margin-bottom: 0.6rem; }
+.aic-title { font-family: var(--body); font-weight: 700; font-size: 0.88rem; color: var(--text); margin-bottom: 0.4rem; }
+.aic-desc  { font-family: var(--body); font-size: 0.7rem; color: var(--text2); line-height: 1.65; font-weight: 300; margin-bottom: 0.9rem; }
+.aic-metrics { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.7rem; }
+.aic-m { font-family: var(--mono); font-size: 0.52rem; color: var(--text3); padding: 0.15rem 0.5rem; border: 1px solid var(--border); border-radius: 2px; background: rgba(255,255,255,0.02); }
+.aic-foot { display: flex; align-items: center; justify-content: space-between; }
+.aic-saving { font-family: var(--mono); font-size: 0.62rem; color: var(--green3); font-weight: 600; }
+.aic-status { }
+
+/* ══════════════════════════════════════════════════
+   TIMELINE ITEM
+══════════════════════════════════════════════════ */
+.tl-item { display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--border2); align-items: flex-start; }
+.tl-item:last-child { border-bottom: none; }
+.tl-left { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+.tl-dot  { width: 10px; height: 10px; border-radius: 50%; border: 2px solid; background: var(--obsidian); margin-top: 3px; }
+.tl-line { width: 1px; background: var(--border); flex: 1; min-height: 20px; margin-top: 3px; }
+.tl-item:last-child .tl-line { display: none; }
+.tl-body { flex: 1; }
+.tl-when  { font-family: var(--mono); font-size: 0.56rem; color: var(--text3); margin-bottom: 0.15rem; }
+.tl-title { font-family: var(--body); font-size: 0.76rem; color: var(--text); font-weight: 600; margin-bottom: 0.1rem; }
+.tl-desc  { font-size: 0.68rem; color: var(--text2); line-height: 1.6; font-weight: 300; }
+
+/* ══════════════════════════════════════════════════
+   COPILOT GOVERNANCE GRID
+══════════════════════════════════════════════════ */
+.gov-row {
+  display: flex; gap: 0.8rem; padding: 0.75rem 0; border-bottom: 1px solid var(--border2); align-items: flex-start;
+}
+.gov-row:last-child { border-bottom: none; }
+.gov-icon { width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; border: 1px solid var(--border); }
+.gov-body { flex: 1; }
+.gov-title { font-size: 0.74rem; font-weight: 600; color: var(--text); margin-bottom: 0.1rem; }
+.gov-desc  { font-size: 0.65rem; color: var(--text2); line-height: 1.55; font-weight: 300; }
+.gov-status{ flex-shrink: 0; }
+
+/* ══════════════════════════════════════════════════
+   MINI METRIC
+══════════════════════════════════════════════════ */
+.mm { display: flex; justify-content: space-between; align-items: center; padding: 0.58rem 0; border-bottom: 1px solid var(--border2); }
+.mm:last-child { border-bottom: none; }
+.mm-l { font-size: 0.72rem; color: var(--text2); }
+.mm-v { font-family: var(--mono); font-size: 0.7rem; color: var(--text); font-weight: 600; }
+
+/* ══════════════════════════════════════════════════
+   CALLOUT
+══════════════════════════════════════════════════ */
+.co { border-left: 2px solid; padding: 0.9rem 1.1rem; background: rgba(255,255,255,0.01); border-radius: 0 6px 6px 0; margin-bottom: 0.9rem; }
+.co:last-child { margin-bottom: 0; }
+.co-h { font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; margin-bottom: 0.25rem; }
+.co-b { font-size: 0.7rem; color: var(--text2); line-height: 1.65; }
+.co-v { border-color: var(--violet2); } .co-v .co-h { color: var(--violet2); }
+.co-c { border-color: var(--cyan); }    .co-c .co-h { color: var(--cyan2); }
+.co-g { border-color: var(--green2); }  .co-g .co-h { color: var(--green3); }
+.co-a { border-color: var(--amber2); }  .co-a .co-h { color: var(--amber3); }
+
+/* ══════════════════════════════════════════════════
+   ROADMAP PHASE BLOCK
+══════════════════════════════════════════════════ */
+.phase-block {
+  border: 1px solid var(--border); padding: 1.4rem;
+  background: var(--card); position: relative; overflow: hidden;
+  border-radius: 4px;
+}
+.pb-top-bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.pb-yr  { font-family: var(--mono); font-size: 0.56rem; color: var(--text3); letter-spacing: 0.1em; margin-bottom: 0.3rem; }
+.pb-phase { font-family: var(--body); font-weight: 800; font-size: 1rem; margin-bottom: 0.3rem; color: var(--text); }
+.pb-theme { font-family: var(--display); font-style: italic; font-size: 0.82rem; margin-bottom: 0.7rem; }
+.pb-invest { font-family: var(--mono); font-size: 0.6rem; margin-top: 0.5rem; }
+.pb-items { display: flex; flex-direction: column; gap: 0.35rem; }
+.pbi { font-family: var(--mono); font-size: 0.58rem; color: var(--text2); display: flex; align-items: center; gap: 0.4rem; }
+.pbi::before { content: '›'; color: var(--violet2); }
+
+/* ══════════════════════════════════════════════════
+   AIOPS MONITORING VISUAL
+══════════════════════════════════════════════════ */
+.aiops-monitor {
+  background: var(--void); border: 1px solid var(--border3);
+  border-radius: 8px; padding: 1.4rem; font-family: var(--mono);
+  font-size: 0.62rem; line-height: 2.2; color: var(--text3);
+  position: relative; overflow: hidden;
+}
+.aiops-monitor::before {
+  content: '> AIOPS ENGINE v2.1 — CONNECTED';
+  display: block; color: var(--green3); margin-bottom: 0.8rem; font-size: 0.6rem;
+  letter-spacing: 0.08em;
+}
+.aio-line { display: flex; gap: 0.8rem; }
+.aio-ts { color: var(--text3); }
+.aio-sev-ok   { color: var(--green3); }
+.aio-sev-warn { color: var(--amber3); }
+.aio-sev-info { color: var(--cyan3); }
+.aio-sev-auto { color: var(--violet3); }
+.aio-msg { color: var(--text2); flex: 1; }
+.aio-cursor { display: inline-block; width: 7px; height: 13px; background: var(--violet2); animation: blink 1.2s infinite; vertical-align: text-bottom; }
+@keyframes blink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
+
+/* ══════════════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════════════ */
+.site-footer {
+  border-top: 1px solid var(--border3);
+  padding: 2rem 3.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--void);
+}
+.sf-l { font-family: var(--display); font-style: italic; font-size: 1.4rem; color: var(--violet3); }
+.sf-r { font-family: var(--mono); font-size: 0.52rem; color: var(--text3); letter-spacing: 0.07em; text-align: right; line-height: 1.9; }
+
+/* ══════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════ */
+@media (max-width: 1100px) {
+  .signal-banner,.term-nav,.ch,.canvas { padding-left: 2rem; padding-right: 2rem; }
+  .g4,.g3 { grid-template-columns: repeat(2,1fr); }
+  .g21,.g12,.g13,.g31 { grid-template-columns: 1fr; }
+  .sb-bottom { grid-template-columns: repeat(3,1fr); }
+}
+@media (max-width: 700px) {
+  .g4,.g3,.g2 { grid-template-columns: 1fr; }
+  .sb-headline { font-size: 3rem; }
+  .sb-bottom { grid-template-columns: repeat(2,1fr); }
+  .site-footer { flex-direction: column; gap: 1rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="portfolio-disclaimer">
+  ⚠ <strong>Fictional company &amp; data — independent portfolio exercise by Divan Gerber.</strong>
+  "Aureon Consulting Group (ACG)" and all figures, roadmaps, and quotes shown are simulated for demonstration purposes.
+  Not a role held or real employer information.
+  <a href="#about-this-portfolio">Read more</a>
+</div>
+<div class="shell">
+
+<!-- ══════════════════════════════════════════════════
+     OPENING SIGNAL BANNER
+══════════════════════════════════════════════════ -->
+<div class="signal-banner">
+  <div class="sb-top">
+    <div class="sb-org">Aureon Consulting Group · IT Infrastructure & Support Division</div>
+    <div class="sb-right">
+      <div class="pulse-dot"></div>
+      <div id="live-date" class="sb-org"></div>
+      <div class="sb-badge">STRATEGY · FY2025–FY2028</div>
+    </div>
+  </div>
+
+  <div class="sb-center">
+    <div class="sb-kicker">Enterprise IT Automation & AI Enablement</div>
+    <h1 class="sb-headline">
+      The Machine<br>
+      <span class="indent">That <span class="accent">Learns.</span></span>
+    </h1>
+    <div class="sb-rule"></div>
+    <p class="sb-statement">
+      ACG's automation and AI strategy is not a technology experiment. It is a deliberate, phased programme to eliminate manual toil, amplify human judgment, and build an IT function that continuously improves itself — with or without instruction. This is the document that explains how we get there, what we will automate first, and what the organisation will look like when we do.
+    </p>
+  </div>
+
+  <div class="sb-bottom">
+    <div class="sb-stat">
+      <div class="sb-stat-l">Automation Coverage Today</div>
+      <div class="sb-stat-v">12%</div>
+      <div class="sb-stat-m">FY2025 baseline</div>
+    </div>
+    <div class="sb-stat">
+      <div class="sb-stat-l">FY2027 Automation Target</div>
+      <div class="sb-stat-v">80%</div>
+      <div class="sb-stat-m">Repeatable work automated</div>
+    </div>
+    <div class="sb-stat">
+      <div class="sb-stat-l">Annual Toil Reduction</div>
+      <div class="sb-stat-v">~4,800</div>
+      <div class="sb-stat-m">Person-hours freed pa</div>
+    </div>
+    <div class="sb-stat">
+      <div class="sb-stat-l">3-Year Efficiency Value</div>
+      <div class="sb-stat-v">R4.8M</div>
+      <div class="sb-stat-m">By FY2027</div>
+    </div>
+    <div class="sb-stat">
+      <div class="sb-stat-l">AI Initiatives Active</div>
+      <div class="sb-stat-v">4</div>
+      <div class="sb-stat-m">FY2025 in delivery</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     NAV
+══════════════════════════════════════════════════ -->
+<nav class="term-nav">
+  <div class="tn-inner">
+    <div class="tn-prompt">acg@aiops:~$</div>
+    <button class="nb active" data-tab="vision"><span class="nb-ix">01.</span>Vision</button>
+    <button class="nb" data-tab="current"><span class="nb-ix">02.</span>Current State</button>
+    <button class="nb" data-tab="ai-desk"><span class="nb-ix">03.</span>AI Service Desk</button>
+    <button class="nb" data-tab="aiops"><span class="nb-ix">04.</span>AIOps</button>
+    <button class="nb" data-tab="workflow"><span class="nb-ix">05.</span>Workflow Automation</button>
+    <button class="nb" data-tab="copilot"><span class="nb-ix">06.</span>Copilot & Productivity</button>
+    <button class="nb" data-tab="roadmap"><span class="nb-ix">07.</span>Roadmap</button>
+    <button class="nb" data-tab="governance-ai"><span class="nb-ix">08.</span>AI Governance</button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════
+     01 — VISION
+══════════════════════════════════════════════════ -->
+<div class="tab active" id="tab-vision">
+  <div class="ch">
+    <div class="ch-kicker">Chapter 01 · Strategic Vision</div>
+    <h2 class="ch-title">The <span class="acc">Autonomous</span> IT Function</h2>
+    <p class="ch-sub">By FY2027, ACG's IT function will have automated every repeatable process, instrumented every system with intelligent monitoring, and deployed AI as an amplifier of human judgment — not a replacement for it. This chapter defines why.</p>
+  </div>
+
+  <div class="canvas">
+    <!-- Automation wave — visual maturity journey -->
+    <div class="automation-wave sp2">
+      <div class="wave-label">Automation Maturity Journey — FY2025 to FY2028</div>
+      <div class="wave-nodes">
+
+        <div class="wave-node">
+          <div class="wn-circle wn-active">⚙</div>
+          <div class="wn-title">Manual</div>
+          <div class="wn-sub">Humans do everything</div>
+          <div class="wn-year" style="border-color:rgba(255,255,255,0.2);color:var(--text3);">Legacy</div>
+        </div>
+
+        <div class="wave-node">
+          <div class="wn-circle wn-active">🤖</div>
+          <div class="wn-title">Scripted</div>
+          <div class="wn-sub">Rules-based automation</div>
+          <div class="wn-year">FY2025 ◆ NOW</div>
+        </div>
+
+        <div class="wave-node">
+          <div class="wn-circle wn-build">⚡</div>
+          <div class="wn-title">Intelligent</div>
+          <div class="wn-sub">ML-assisted decisions</div>
+          <div class="wn-year" style="border-color:rgba(217,119,6,0.3);color:var(--amber3);">FY2026 ▶</div>
+        </div>
+
+        <div class="wave-node">
+          <div class="wn-circle wn-future">✦</div>
+          <div class="wn-title">Predictive</div>
+          <div class="wn-sub">Anticipates before impact</div>
+          <div class="wn-year" style="border-color:var(--border);color:var(--text3);">FY2027 ◇</div>
+        </div>
+
+        <div class="wave-node">
+          <div class="wn-circle wn-future">∞</div>
+          <div class="wn-title">Autonomous</div>
+          <div class="wn-sub">Self-improving systems</div>
+          <div class="wn-year" style="border-color:var(--border);color:var(--text3);">FY2028 ◇</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g g2 sp2">
+      <div>
+        <div class="panel sp">
+          <div class="ph"><span class="ph-t">The Automation Thesis</span></div>
+          <div class="pb">
+            <div class="co co-v">
+              <div class="co-h">The Core Argument</div>
+              <div class="co-b">ACG's IT team has 10 people supporting 3,200 users across 12 offices. That ratio — 1:320 — is only sustainable if the team is not spending its capacity on work that a machine can do more reliably. Every hour a skilled engineer spends manually triaging a SIEM alert, manually provisioning a leaver account, or manually responding to a password reset is an hour not spent on improvement, resilience, or innovation. Automation is not efficiency for its own sake. It is the mechanism through which human capacity is preserved for judgment.</div>
+            </div>
+            <div class="co co-c">
+              <div class="co-h">The Constraint</div>
+              <div class="co-b">Automation amplifies what already exists — good or bad. ACG's approach is process-first, automation-second. Every process is defined, documented, and proven before it is automated. We do not automate broken processes; we fix them first, then automate the fixed version. This is why ITIL v4 maturity (currently 3.1/5) precedes the automation programme.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="ph"><span class="ph-t">Automation Pillars</span><span class="ph-b">FIVE DOMAINS</span></div>
+          <div class="pb">
+            <div class="g g2" style="gap:0.8rem;">
+              <div style="border:1px solid var(--border);padding:1rem;background:var(--card2);border-radius:4px;">
+                <div style="font-size:1.3rem;margin-bottom:0.4rem;">🎧</div>
+                <div style="font-family:var(--body);font-size:0.76rem;font-weight:700;color:var(--text);margin-bottom:0.3rem;">AI Service Desk</div>
+                <div style="font-family:var(--body);font-size:0.65rem;color:var(--text2);line-height:1.55;font-weight:300;">Conversational AI, self-healing, intelligent routing, predictive support</div>
+              </div>
+              <div style="border:1px solid var(--border);padding:1rem;background:var(--card2);border-radius:4px;">
+                <div style="font-size:1.3rem;margin-bottom:0.4rem;">🔍</div>
+                <div style="font-family:var(--body);font-size:0.76rem;font-weight:700;color:var(--text);margin-bottom:0.3rem;">AIOps</div>
+                <div style="font-family:var(--body);font-size:0.65rem;color:var(--text2);line-height:1.55;font-weight:300;">Intelligent monitoring, anomaly detection, automated remediation, root cause AI</div>
+              </div>
+              <div style="border:1px solid var(--border);padding:1rem;background:var(--card2);border-radius:4px;">
+                <div style="font-size:1.3rem;margin-bottom:0.4rem;">⚡</div>
+                <div style="font-family:var(--body);font-size:0.76rem;font-weight:700;color:var(--text);margin-bottom:0.3rem;">Workflow Automation</div>
+                <div style="font-family:var(--body);font-size:0.65rem;color:var(--text2);line-height:1.55;font-weight:300;">JML, provisioning, compliance, ITSM, procurement triggers via Power Automate</div>
+              </div>
+              <div style="border:1px solid var(--border);padding:1rem;background:var(--card2);border-radius:4px;">
+                <div style="font-size:1.3rem;margin-bottom:0.4rem;">🛡</div>
+                <div style="font-family:var(--body);font-size:0.76rem;font-weight:700;color:var(--text);margin-bottom:0.3rem;">Security Automation</div>
+                <div style="font-family:var(--body);font-size:0.65rem;color:var(--text2);line-height:1.55;font-weight:300;">SOAR playbooks, SIEM auto-triage, patch automation, threat response orchestration</div>
+              </div>
+              <div style="border:1px solid var(--border);padding:1rem;background:var(--card2);border-radius:4px;grid-column:span 2;">
+                <div style="font-size:1.3rem;margin-bottom:0.4rem;">🧠</div>
+                <div style="font-family:var(--body);font-size:0.76rem;font-weight:700;color:var(--text);margin-bottom:0.3rem;">Copilot & Productivity AI</div>
+                <div style="font-family:var(--body);font-size:0.65rem;color:var(--text2);line-height:1.55;font-weight:300;">Microsoft 365 Copilot, Power Apps AI, intelligent document processing, consultant productivity transformation</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="g g2 sp" style="gap:0.8rem;">
+          <div class="card" style="--accent:var(--violet);">
+            <div class="c-label">Toil Eliminated (FY2027)</div>
+            <div class="c-value" style="color:var(--violet3);">80%</div>
+            <div class="c-meta">Repeatable IT tasks automated</div>
+            <div class="c-delta cd-v">▲ From 12% today</div>
+          </div>
+          <div class="card" style="--accent:var(--green2);">
+            <div class="c-label">SIEM Auto-Resolution</div>
+            <div class="c-value" style="color:var(--green3);">65%</div>
+            <div class="c-meta">Tier 1 alerts — no human touch</div>
+            <div class="c-delta cd-g">SOAR FY2026</div>
+          </div>
+          <div class="card" style="--accent:var(--cyan);">
+            <div class="c-label">T1 Call Deflection</div>
+            <div class="c-value" style="color:var(--cyan3);">35%</div>
+            <div class="c-meta">AI bot — Q2 2025 in delivery</div>
+            <div class="c-delta cd-v">CSI-001 60% complete</div>
+          </div>
+          <div class="card" style="--accent:var(--amber2);">
+            <div class="c-label">JML Automation</div>
+            <div class="c-value" style="color:var(--amber3);">60s</div>
+            <div class="c-meta">Leaver deactivation (vs 4.2 hrs)</div>
+            <div class="c-delta cd-a">CSI-002 Q3 2025</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="ph"><span class="ph-t">Automation Coverage — Domain View</span></div>
+          <div class="pb">
+            <div class="auto-bar">
+              <div class="ab-meta"><span class="ab-label">Security Operations (SIEM triage)</span><span class="ab-val">5% → 65% FY2026</span></div>
+              <div class="ab-track"><div class="ab-fill" style="width:5%;background:linear-gradient(90deg,var(--violet),var(--violet2));"></div><div class="ab-target" style="left:65%;"></div></div>
+            </div>
+            <div class="auto-bar">
+              <div class="ab-meta"><span class="ab-label">Service Desk (T1 responses)</span><span class="ab-val">8% → 45% FY2026</span></div>
+              <div class="ab-track"><div class="ab-fill" style="width:8%;background:linear-gradient(90deg,var(--violet),var(--violet2));"></div><div class="ab-target" style="left:45%;"></div></div>
+            </div>
+            <div class="auto-bar">
+              <div class="ab-meta"><span class="ab-label">Identity Lifecycle (JML)</span><span class="ab-val">10% → 90% FY2025</span></div>
+              <div class="ab-track"><div class="ab-fill" style="width:10%;background:linear-gradient(90deg,var(--cyan),var(--cyan2));"></div><div class="ab-target" style="left:90%;"></div></div>
+            </div>
+            <div class="auto-bar">
+              <div class="ab-meta"><span class="ab-label">Infrastructure Provisioning</span><span class="ab-val">15% → 85% FY2026</span></div>
+              <div class="ab-track"><div class="ab-fill" style="width:15%;background:linear-gradient(90deg,var(--violet),var(--violet2));"></div><div class="ab-target" style="left:85%;"></div></div>
+            </div>
+            <div class="auto-bar">
+              <div class="ab-meta"><span class="ab-label">Patch Management</span><span class="ab-val">60% → 95% FY2025</span></div>
+              <div class="ab-track"><div class="ab-fill" style="width:60%;background:linear-gradient(90deg,var(--green),var(--green2));"></div><div class="ab-target" style="left:95%;"></div></div>
+            </div>
+            <div class="auto-bar">
+              <div class="ab-meta"><span class="ab-label">Azure Cost Management</span><span class="ab-val">30% → 80% FY2026</span></div>
+              <div class="ab-track"><div class="ab-fill" style="width:30%;background:linear-gradient(90deg,var(--violet),var(--violet2));"></div><div class="ab-target" style="left:80%;"></div></div>
+            </div>
+            <div class="auto-bar" style="margin-bottom:0;">
+              <div class="ab-meta"><span class="ab-label">Reporting & Analytics</span><span class="ab-val">20% → 90% FY2026</span></div>
+              <div class="ab-track"><div class="ab-fill" style="width:20%;background:linear-gradient(90deg,var(--violet),var(--violet2));"></div><div class="ab-target" style="left:90%;"></div></div>
+            </div>
+            <div style="font-family:var(--mono);font-size:0.52rem;color:var(--text3);margin-top:0.6rem;">Fill = current · Tick = target · Source: FY2025 automation baseline assessment</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     02 — CURRENT STATE
+══════════════════════════════════════════════════ -->
+<div class="tab" id="tab-current">
+  <div class="ch">
+    <div class="ch-kicker">Chapter 02 · Baseline Assessment</div>
+    <h2 class="ch-title">Where We <span class="acc">Are</span> Right Now</h2>
+    <p class="ch-sub">An honest inventory of what ACG already automates, what remains manual, and where the highest-value automation opportunities lie. The gaps are not failures — they are the programme's agenda.</p>
+  </div>
+  <div class="canvas">
+    <div class="g g4 sp">
+      <div class="card" style="--accent:var(--green2);">
+        <div class="c-label">Automation Wins (Active)</div>
+        <div class="c-value" style="color:var(--green3);">7</div>
+        <div class="c-meta">Processes fully or partially automated</div>
+        <div class="c-delta cd-g">Dev/Test shutdown confirmed ✓</div>
+      </div>
+      <div class="card" style="--accent:var(--amber2);">
+        <div class="c-label">Manual Processes Identified</div>
+        <div class="c-value" style="color:var(--amber3);">23</div>
+        <div class="c-meta">Candidates for automation</div>
+        <div class="c-delta cd-a">Priority scored</div>
+      </div>
+      <div class="card" style="--accent:var(--violet);">
+        <div class="c-label">In-Delivery (FY2025)</div>
+        <div class="c-value" style="color:var(--violet3);">4</div>
+        <div class="c-meta">Bot · JML · RI · SIEM prep</div>
+        <div class="c-delta cd-v">All on plan</div>
+      </div>
+      <div class="card" style="--accent:var(--cyan);">
+        <div class="c-label">Manual Hours/Month</div>
+        <div class="c-value" style="color:var(--cyan3);">~380</div>
+        <div class="c-meta">Estimated automatable toil</div>
+        <div class="c-delta cd-v">Target: &lt;80 by FY2026</div>
+      </div>
+    </div>
+
+    <div class="panel sp2">
+      <div class="ph"><span class="ph-t">Automation Inventory — Current State</span><span class="ph-b">MAY 2025</span></div>
+      <div style="overflow-x:auto;">
+        <table class="dt" style="min-width:800px;">
+          <thead><tr><th>Process</th><th>Domain</th><th>Current State</th><th>Hours/Month (manual)</th><th>Priority</th><th>Target</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr style="background:rgba(5,150,105,0.04);"><td colspan="7" style="font-family:var(--mono);font-size:0.58rem;color:var(--green3);padding:0.5rem 0.9rem;letter-spacing:0.08em;">✓ ALREADY AUTOMATED</td></tr>
+            <tr><td class="td-p">Windows Autopilot device provisioning</td><td>EUC</td><td>Fully automated</td><td class="td-m">0 (was 4 hrs/device)</td><td><span class="tag t-g">DONE</span></td><td class="td-m">—</td><td><span class="tag t-g">LIVE</span></td></tr>
+            <tr><td class="td-p">Windows Update / Intune patching</td><td>Security</td><td>Partially automated (60%)</td><td class="td-m">~20 hrs (exceptions)</td><td><span class="tag t-g">ACTIVE</span></td><td class="td-m">95%+ FY2025</td><td><span class="tag t-g">LIVE</span></td></tr>
+            <tr><td class="td-p">Dev/Test Azure auto-shutdown</td><td>Cloud</td><td>Fully automated (Runbook)</td><td class="td-m">0 (was 8 hrs/mo)</td><td><span class="tag t-g">DONE</span></td><td class="td-m">R95K pa saved</td><td><span class="tag t-g">LIVE</span></td></tr>
+            <tr><td class="td-p">Azure cost anomaly alerts</td><td>FinOps</td><td>Automated (Azure Monitor)</td><td class="td-m">0 (was 6 hrs/mo)</td><td><span class="tag t-g">DONE</span></td><td class="td-m">20%+ spike alert</td><td><span class="tag t-g">LIVE</span></td></tr>
+            <tr><td class="td-p">Azure Backup job monitoring</td><td>Infrastructure</td><td>Automated alerts</td><td class="td-m">~2 hrs (failures)</td><td><span class="tag t-g">DONE</span></td><td class="td-m">99.6% success</td><td><span class="tag t-g">LIVE</span></td></tr>
+            <tr><td class="td-p">BitLocker key escrow to Entra ID</td><td>Security</td><td>Fully automated (Intune)</td><td class="td-m">0</td><td><span class="tag t-g">DONE</span></td><td class="td-m">100% coverage</td><td><span class="tag t-g">LIVE</span></td></tr>
+            <tr><td class="td-p">SSPR (password reset)</td><td>Identity</td><td>User self-service active</td><td class="td-m">~15 hrs (residual calls)</td><td><span class="tag t-g">DONE</span></td><td class="td-m">Bot deflects more</td><td><span class="tag t-g">LIVE</span></td></tr>
+
+            <tr style="background:rgba(124,58,237,0.04);"><td colspan="7" style="font-family:var(--mono);font-size:0.58rem;color:var(--violet2);padding:0.5rem 0.9rem;letter-spacing:0.08em;">→ IN DELIVERY (FY2025)</td></tr>
+            <tr><td class="td-p">Teams self-service bot (CSI-001)</td><td>Service Desk</td><td>In development (60%)</td><td class="td-m">~80 hrs/mo deflectable</td><td><span class="tag t-v">HIGH</span></td><td class="td-m">Q2 2025</td><td><span class="tag t-v">60%</span></td></tr>
+            <tr><td class="td-p">HR system JML automation (CSI-002)</td><td>Identity</td><td>Design stage</td><td class="td-m">~60 hrs/mo (JML events)</td><td><span class="tag t-v">CRITICAL</span></td><td class="td-m">Q3 2025</td><td><span class="tag t-a">DESIGN</span></td></tr>
+            <tr><td class="td-p">Reserved Instance auto-scaling</td><td>Cloud</td><td>60% converted</td><td class="td-m">~12 hrs/mo</td><td><span class="tag t-v">HIGH</span></td><td class="td-m">Q2 2025</td><td><span class="tag t-v">60%</span></td></tr>
+            <tr><td class="td-p">Azure Monitor live KPI dashboard</td><td>Analytics</td><td>Planned</td><td class="td-m">~20 hrs/mo reporting</td><td><span class="tag t-a">MED</span></td><td class="td-m">Q3 2025</td><td><span class="tag t-a">PLANNED</span></td></tr>
+
+            <tr style="background:rgba(6,182,212,0.04);"><td colspan="7" style="font-family:var(--mono);font-size:0.58rem;color:var(--cyan2);padding:0.5rem 0.9rem;letter-spacing:0.08em;">◇ FY2026 PIPELINE</td></tr>
+            <tr><td class="td-p">SIEM alert auto-triage (SOAR)</td><td>Security</td><td>Manual — 1,847 alerts/mo</td><td class="td-m">~120 hrs/mo</td><td><span class="tag t-c">FY2026</span></td><td class="td-m">65% auto-resolved</td><td><span class="tag t-c">PIPELINE</span></td></tr>
+            <tr><td class="td-p">Infrastructure as Code (Bicep)</td><td>Cloud</td><td>All provisioning manual</td><td class="td-m">~40 hrs/mo</td><td><span class="tag t-c">FY2026</span></td><td class="td-m">80% cloud IaC</td><td><span class="tag t-c">PIPELINE</span></td></tr>
+            <tr><td class="td-p">Incident auto-categorisation (AI)</td><td>ITSM</td><td>Manual classification</td><td class="td-m">~30 hrs/mo</td><td><span class="tag t-c">FY2026</span></td><td class="td-m">ML routing</td><td><span class="tag t-c">PIPELINE</span></td></tr>
+            <tr><td class="td-p">Predictive capacity alerting</td><td>Infrastructure</td><td>Threshold alerts only</td><td class="td-m">~15 hrs/mo analysis</td><td><span class="tag t-c">FY2026</span></td><td class="td-m">Trend prediction</td><td><span class="tag t-c">PIPELINE</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     03 — AI SERVICE DESK
+══════════════════════════════════════════════════ -->
+<div class="tab" id="tab-ai-desk">
+  <div class="ch">
+    <div class="ch-kicker">Chapter 03 · Intelligent Service Delivery</div>
+    <h2 class="ch-title">AI-Powered <span class="acc">Service Desk</span></h2>
+    <p class="ch-sub">The service desk of the future is not a call centre where people wait. It is an intelligent, conversational system that resolves most requests before a human is needed — and routes the rest to exactly the right person with full context already gathered.</p>
+  </div>
+  <div class="canvas">
+    <div class="g g4 sp">
+      <div class="card" style="--accent:var(--violet);"><div class="c-label">FCR Target (Bot-enabled)</div><div class="c-value" style="color:var(--violet3);">80%</div><div class="c-meta">vs 66.4% today</div><div class="c-delta cd-v">Bot unlocks +14%</div></div>
+      <div class="card" style="--accent:var(--cyan);"><div class="c-label">T1 Call Deflection</div><div class="c-value" style="color:var(--cyan3);">35%</div><div class="c-meta">Estimated bot deflection</div><div class="c-delta cd-v">~300 contacts/month</div></div>
+      <div class="card" style="--accent:var(--green2);"><div class="c-label">Resolution Time (Bot)</div><div class="c-value" style="color:var(--green3);">&lt;60s</div><div class="c-meta">Avg password reset via bot</div><div class="c-delta cd-g">vs 5 min via phone</div></div>
+      <div class="card" style="--accent:var(--amber2);"><div class="c-label">Self-Service Target</div><div class="c-value" style="color:var(--amber3);">75%</div><div class="c-meta">Portal + bot combined</div><div class="c-delta cd-a">From 48% today</div></div>
+    </div>
+
+    <div class="g g21 sp2">
+      <div>
+        <div class="g g3 sp" style="gap:0.8rem;">
+          <div class="ai-cap">
+            <div class="aic-phase">Phase 1 · Q2 2025</div>
+            <div class="aic-icon">💬</div>
+            <div class="aic-title">Conversational Self-Service Bot</div>
+            <div class="aic-desc">Teams-integrated bot handling password resets, account unlocks, software requests, ticket status, and IT service announcements. Natural language — no navigation menus. Deployed in the tool every consultant uses all day.</div>
+            <div class="aic-metrics">
+              <span class="aic-m">~300 deflections/mo</span>
+              <span class="aic-m">R180K pa</span>
+              <span class="aic-m">60% built</span>
+            </div>
+            <div class="aic-foot">
+              <div class="aic-saving">R180,000 pa</div>
+              <span class="tag t-v">IN DELIVERY</span>
+            </div>
+          </div>
+
+          <div class="ai-cap">
+            <div class="aic-phase">Phase 1 · Q3 2025</div>
+            <div class="aic-icon">📚</div>
+            <div class="aic-title">AI-Enhanced Knowledge Base</div>
+            <div class="aic-desc">Top 20 KB articles with AI-powered search and contextual suggestion. When a user describes their problem, the bot suggests the resolution before routing to human agents. Target: 50% of bot interactions resolved without human escalation.</div>
+            <div class="aic-metrics">
+              <span class="aic-m">20 articles target</span>
+              <span class="aic-m">11 published</span>
+              <span class="aic-m">FCR +8%</span>
+            </div>
+            <div class="aic-foot">
+              <div class="aic-saving">FCR impact</div>
+              <span class="tag t-v">55% DONE</span>
+            </div>
+          </div>
+
+          <div class="ai-cap">
+            <div class="aic-phase">Phase 2 · H1 2026</div>
+            <div class="aic-icon">🧠</div>
+            <div class="aic-title">Intelligent Incident Routing</div>
+            <div class="aic-desc">ML model trained on 12 months of ACG ticket data. Incoming tickets classified by category, sub-category, and likely resolver. Priority suggested based on user role and affected service. Context pre-populated for T2/T3 — no blind escalations.</div>
+            <div class="aic-metrics">
+              <span class="aic-m">ML classification</span>
+              <span class="aic-m">Auto-assign</span>
+              <span class="aic-m">FCR +10% est.</span>
+            </div>
+            <div class="aic-foot">
+              <div class="aic-saving">MTTR reduction</div>
+              <span class="tag t-c">FY2026</span>
+            </div>
+          </div>
+
+          <div class="ai-cap">
+            <div class="aic-phase">Phase 2 · H2 2026</div>
+            <div class="aic-icon">🔮</div>
+            <div class="aic-title">Predictive Support</div>
+            <div class="aic-desc">Anomaly detection identifies users likely to contact the service desk before they do. Triggered by signals: failed MFA attempts, slow device (endpoint telemetry), OneDrive sync errors, Teams quality degradation. Proactive outreach resolves before it becomes a ticket.</div>
+            <div class="aic-metrics">
+              <span class="aic-m">Pre-emptive contact</span>
+              <span class="aic-m">Telemetry-driven</span>
+              <span class="aic-m">CSAT +0.3 est.</span>
+            </div>
+            <div class="aic-foot">
+              <div class="aic-saving">Experience metric</div>
+              <span class="tag t-c">FY2026</span>
+            </div>
+          </div>
+
+          <div class="ai-cap">
+            <div class="aic-phase">Phase 3 · FY2027</div>
+            <div class="aic-icon">✦</div>
+            <div class="aic-title">Self-Healing Endpoints</div>
+            <div class="aic-desc">Common endpoint faults resolved automatically without user contact. Disk space cleanup, service restart, printer re-registration, Teams client repair — all triggered by telemetry, all resolved by automation. The user never experiences the fault.</div>
+            <div class="aic-metrics">
+              <span class="aic-m">Self-healing runbooks</span>
+              <span class="aic-m">Zero user contact</span>
+              <span class="aic-m">~200 issues/mo</span>
+            </div>
+            <div class="aic-foot">
+              <div class="aic-saving">~R240K pa est.</div>
+              <span class="tag t-a">FY2027</span>
+            </div>
+          </div>
+
+          <div class="ai-cap">
+            <div class="aic-phase">Phase 3 · FY2027</div>
+            <div class="aic-icon">♾</div>
+            <div class="aic-title">AI-Native Tier 1</div>
+            <div class="aic-desc">AI handles all Tier 1 contact as primary resolver, with human service desk as quality oversight and exception handler. CSAT maintained or improved. Human team refocused entirely on complex problem-solving, user relationships, and continuous improvement.</div>
+            <div class="aic-metrics">
+              <span class="aic-m">AI-first T1</span>
+              <span class="aic-m">Human oversight</span>
+              <span class="aic-m">CSAT 4.5+ target</span>
+            </div>
+            <div class="aic-foot">
+              <div class="aic-saving">Team redeployment</div>
+              <span class="tag t-a">FY2027</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel sp">
+          <div class="ph"><span class="ph-t">Bot Capability Map</span><span class="ph-b">TEAMS-INTEGRATED</span></div>
+          <div class="pb">
+            <div class="mm"><span class="mm-l">Password reset (SSPR trigger)</span><span class="mm-v" style="color:var(--violet3);">Phase 1 ✓</span></div>
+            <div class="mm"><span class="mm-l">Account unlock</span><span class="mm-v" style="color:var(--violet3);">Phase 1 ✓</span></div>
+            <div class="mm"><span class="mm-l">Software request (approved catalogue)</span><span class="mm-v" style="color:var(--violet3);">Phase 1 ✓</span></div>
+            <div class="mm"><span class="mm-l">IT service status check</span><span class="mm-v" style="color:var(--violet3);">Phase 1 ✓</span></div>
+            <div class="mm"><span class="mm-l">Ticket raise & status</span><span class="mm-v" style="color:var(--violet3);">Phase 1 ✓</span></div>
+            <div class="mm"><span class="mm-l">KB article surfacing</span><span class="mm-v" style="color:var(--amber3);">Phase 1 (Q3)</span></div>
+            <div class="mm"><span class="mm-l">Incident auto-classification</span><span class="mm-v" style="color:var(--cyan3);">Phase 2 FY2026</span></div>
+            <div class="mm"><span class="mm-l">Context-aware escalation</span><span class="mm-v" style="color:var(--cyan3);">Phase 2 FY2026</span></div>
+            <div class="mm"><span class="mm-l">Proactive notification</span><span class="mm-v" style="color:var(--cyan3);">Phase 2 FY2026</span></div>
+            <div class="mm"><span class="mm-l">Natural language diagnostic</span><span class="mm-v" style="color:var(--text3);">Phase 3 FY2027</span></div>
+            <div class="mm"><span class="mm-l">Self-healing trigger</span><span class="mm-v" style="color:var(--text3);">Phase 3 FY2027</span></div>
+          </div>
+        </div>
+        <div class="co co-v">
+          <div class="co-h">Design Principle: Human in the Loop</div>
+          <div class="co-b">ACG's AI service desk is designed around a non-negotiable: every automated action has a human escalation path. The bot never frustrates — it offers human handoff within two conversation turns if it cannot resolve. CSAT is tracked for bot interactions separately. If bot CSAT drops below 4.0, the interaction design is revised, not the human intervention threshold.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     04 — AIOPS
+══════════════════════════════════════════════════ -->
+<div class="tab" id="tab-aiops">
+  <div class="ch">
+    <div class="ch-kicker">Chapter 04 · Intelligent Operations</div>
+    <h2 class="ch-title">AIOps — <span class="acc">Infrastructure Intelligence</span></h2>
+    <p class="ch-sub">AIOps transforms infrastructure monitoring from a reactive alert dashboard into an intelligent system that detects anomalies, predicts failures, and resolves common issues before users are affected. The goal: ACG IT resolves problems before they become incidents.</p>
+  </div>
+  <div class="canvas">
+    <!-- Terminal-style AIOps visual -->
+    <div class="aiops-monitor sp2">
+      <div class="aio-line"><span class="aio-ts">[09:14:22]</span><span class="aio-sev-ok">[OK]</span><span class="aio-msg">Azure ASR replication lag: 4.1min — within SLA (target &lt;15min)</span></div>
+      <div class="aio-line"><span class="aio-ts">[09:14:38]</span><span class="aio-sev-info">[INFO]</span><span class="aio-msg">VMware RAM trend detected: ESX-JHB-05 at 80.2% — approaching threshold</span></div>
+      <div class="aio-line"><span class="aio-ts">[09:14:38]</span><span class="aio-sev-auto">[AUTO]</span><span class="aio-msg">Right-sizing recommendation queued: ESX-JHB-05 — 3 VM candidates for memory optimisation</span></div>
+      <div class="aio-line"><span class="aio-ts">[09:15:01]</span><span class="aio-sev-warn">[WARN]</span><span class="aio-msg">Azure cost anomaly: Storage account acg-archive-01 egress +340% vs 7-day avg</span></div>
+      <div class="aio-line"><span class="aio-ts">[09:15:01]</span><span class="aio-sev-auto">[AUTO]</span><span class="aio-msg">Budget alert triggered: IT Manager notification dispatched via Teams</span></div>
+      <div class="aio-line"><span class="aio-ts">[09:17:44]</span><span class="aio-sev-ok">[OK]</span><span class="aio-msg">Backup job: ACG-PROD-DC01 completed successfully — 18.2GB — duration 14m32s</span></div>
+      <div class="aio-line"><span class="aio-ts">[09:18:12]</span><span class="aio-sev-info">[INFO]</span><span class="aio-msg">Network latency spike: DBN office — 42ms avg (threshold 30ms) — ISP circuit 1</span></div>
+      <div class="aio-line"><span class="aio-ts">[09:18:12]</span><span class="aio-sev-auto">[AUTO]</span><span class="aio-msg">SD-WAN policy applied: traffic shifted to DBN circuit 2 — latency normalised to 18ms</span></div>
+      <div class="aio-line"><span class="aio-ts">[09:22:05]</span><span class="aio-sev-ok">[OK]</span><span class="aio-msg">Sentinel: 14 alerts processed — 0 escalated — 14 auto-resolved (FY2026 target state)</span></div>
+      <div class="aio-line"><span class="aio-ts">[09:22:05]</span><span class="aio-sev-auto">[AUTO]</span><span class="aio-msg">Capacity forecast: SAN storage at 62% — projected 80% alert threshold in 8.3 months</span></div>
+      <div class="aio-line"><span class="aio-ts">[09:22:06]</span><span class="aio-sev-info">[INFO]</span><span class="aio-msg">Predictive refresh recommendation queued for IT Ops Analyst review<span class="aio-cursor"></span></span></div>
+    </div>
+
+    <div class="g g3 sp2" style="gap:0.8rem;">
+      <div class="panel">
+        <div class="ph"><span class="ph-t">Today — Reactive Monitoring</span><span class="ph-b">FY2025 BASELINE</span></div>
+        <div class="pb">
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot" style="border-color:var(--amber2);"></div><div class="tl-line"></div></div>
+            <div class="tl-body"><div class="tl-title">Threshold-based alerting only</div><div class="tl-desc">Azure Monitor fires when a metric crosses a defined threshold. No trend analysis. No prediction. Alert arrives after the problem is already occurring.</div></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot" style="border-color:var(--amber2);"></div><div class="tl-line"></div></div>
+            <div class="tl-body"><div class="tl-title">1,847 SIEM alerts processed manually</div><div class="tl-desc">Security Administrator manually triages every alert. 98%+ are false positives. ~120 hours per month on low-value alert review. SOAR does not yet exist.</div></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot" style="border-color:var(--amber2);"></div></div>
+            <div class="tl-body"><div class="tl-title">Capacity analysis is manual and monthly</div><div class="tl-desc">IT Ops Analyst produces monthly capacity reports. Problems identified retrospectively. No forward projection. No automated recommendation.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="ph"><span class="ph-t">FY2026 — Intelligent Monitoring</span><span class="ph-b">AIOPS PHASE 1</span></div>
+        <div class="pb">
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot" style="border-color:var(--violet2);"></div><div class="tl-line"></div></div>
+            <div class="tl-body"><div class="tl-title">Azure Monitor AI + anomaly detection</div><div class="tl-desc">Machine learning baselines replace static thresholds. Alerts fire based on deviation from learned behaviour, not fixed numbers. Signal-to-noise dramatically improved.</div></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot" style="border-color:var(--violet2);"></div><div class="tl-line"></div></div>
+            <div class="tl-body"><div class="tl-title">Sentinel SOAR — 65% auto-resolution</div><div class="tl-desc">Playbooks handle Tier 1 and Tier 2 security alerts automatically. Impossible travel → account suspension. Brute force → CA policy enforcement. Human escalation for confirmed threats only.</div></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot" style="border-color:var(--violet2);"></div></div>
+            <div class="tl-body"><div class="tl-title">Predictive capacity forecasting</div><div class="tl-desc">Azure Monitor ML projects capacity consumption. Alerts at 60% trend, not 80% threshold. Procurement recommendation triggered automatically with 90-day lead time.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="ph"><span class="ph-t">FY2027 — Autonomous Ops</span><span class="ph-b">AIOPS PHASE 2</span></div>
+        <div class="pb">
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot" style="border-color:var(--cyan2);"></div><div class="tl-line"></div></div>
+            <div class="tl-body"><div class="tl-title">Self-healing infrastructure</div><div class="tl-desc">Common infrastructure faults resolved automatically: service restart, disk cleanup, certificate renewal, VM right-sizing. Human oversight for complex remediation. 80% of routine ops touchless.</div></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot" style="border-color:var(--cyan2);"></div><div class="tl-line"></div></div>
+            <div class="tl-body"><div class="tl-title">Cross-domain correlation engine</div><div class="tl-desc">AI correlates signals across endpoint, network, cloud, and identity telemetry simultaneously. Incident root cause identified in seconds, not hours. Proposed resolution presented before human investigation begins.</div></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-dot" style="border-color:var(--cyan2);"></div></div>
+            <div class="tl-body"><div class="tl-title">Continuous security posture monitoring</div><div class="tl-desc">AI continuously evaluates security posture against threat intelligence. Configures responses to new threat patterns without waiting for the patch cycle. Adaptive security in near-real-time.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span class="ph-t">SOAR Playbook Library — FY2026 Targets</span><span class="ph-b">MICROSOFT SENTINEL</span></div>
+      <div class="pb">
+        <table class="dt">
+          <thead><tr><th>Playbook</th><th>Trigger</th><th>Auto-Action</th><th>Human Escalation</th><th>Est. Monthly Volume</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td class="td-p">Impossible Travel Detection</td><td>Sign-in from 2 countries within 2 hours</td><td>Account session revoke; MFA push; IT Manager alert</td><td>If user cannot verify: account disable</td><td class="td-m">~12/month</td><td><span class="tag t-c">FY2026</span></td></tr>
+            <tr><td class="td-p">Password Spray / Brute Force</td><td>>10 failed sign-ins in 60 seconds</td><td>Account lockout; CA policy tighten; alert Security Admin</td><td>If > 50 failures: full investigation</td><td class="td-m">~8/month</td><td><span class="tag t-c">FY2026</span></td></tr>
+            <tr><td class="td-p">Malware / EDR Detection</td><td>EDR high-confidence malware alert</td><td>Device isolated from network; ticket raised; Security Admin alerted</td><td>All EDR high-confidence detections</td><td class="td-m">~3/month</td><td><span class="tag t-c">FY2026</span></td></tr>
+            <tr><td class="td-p">Anomalous Data Access</td><td>Large SharePoint download by new user</td><td>Audit log captured; user flagged; IT Manager notified</td><td>If classified data: immediate escalation</td><td class="td-m">~20/month</td><td><span class="tag t-c">FY2026</span></td></tr>
+            <tr><td class="td-p">Phishing Email Confirmed</td><td>User reports phishing + ATP confirms</td><td>Email purged from all mailboxes; sender blocked; user notified</td><td>If link clicked: credential check initiated</td><td class="td-m">~15/month</td><td><span class="tag t-c">FY2026</span></td></tr>
+            <tr><td class="td-p">MFA Fatigue Attack</td><td>>5 MFA push denials in 10 minutes</td><td>MFA method switched to number match; account flagged; user contacted</td><td>If pattern continues: account suspend</td><td class="td-m">~5/month</td><td><span class="tag t-c">FY2026</span></td></tr>
+            <tr><td class="td-p">Resource Deployment Anomaly</td><td>Azure resource created outside policy</td><td>Resource tagged; owner notified; Azure Policy evaluation triggered</td><td>If sensitive resource type: review required</td><td class="td-m">~6/month</td><td><span class="tag t-c">FY2026</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     05 — WORKFLOW AUTOMATION
+══════════════════════════════════════════════════ -->
+<div class="tab" id="tab-workflow">
+  <div class="ch">
+    <div class="ch-kicker">Chapter 05 · Process Intelligence</div>
+    <h2 class="ch-title">Workflow <span class="acc">Automation</span></h2>
+    <p class="ch-sub">Power Automate, Azure Logic Apps, and native API integration eliminate the human middle-man in every process that is rule-based. If a human decision can be reduced to a decision tree, it should be automated. If it cannot, it should be supported by automation.</p>
+  </div>
+  <div class="canvas">
+    <div class="g g3 sp2" style="gap:0.8rem;">
+
+      <div class="ai-cap">
+        <div class="aic-phase">CSI-002 · Q3 2025</div>
+        <div class="aic-icon">👤</div>
+        <div class="aic-title">JML Automation — Joiner, Mover, Leaver</div>
+        <div class="aic-desc">HR system API triggers Entra ID provisioning instantly. Joiners: account, licence, device profile, and app assignments in minutes. Movers: access changes by role instantly. Leavers: deactivated in 60 seconds of HR departure record — eliminating the 4.2-hour security exposure window.</div>
+        <div class="aic-metrics">
+          <span class="aic-m">API-triggered</span><span class="aic-m">60sec leaver</span><span class="aic-m">Zero-touch</span>
+        </div>
+        <div class="aic-foot"><div class="aic-saving">R120K pa + security</div><span class="tag t-v">Q3 2025</span></div>
+      </div>
+
+      <div class="ai-cap">
+        <div class="aic-phase">Active · FY2025</div>
+        <div class="aic-icon">☁</div>
+        <div class="aic-title">Azure Resource Lifecycle Automation</div>
+        <div class="aic-desc">Dev/test VMs auto-shutdown outside business hours (saving R95K pa — live). Orphan resource cleanup monthly (automated discovery + approval workflow). Reserved Instance utilisation monitoring. Budget threshold automatic alerts and actions.</div>
+        <div class="aic-metrics">
+          <span class="aic-m">Auto-shutdown live</span><span class="aic-m">R95K pa confirmed</span><span class="aic-m">Monthly cleanup</span>
+        </div>
+        <div class="aic-foot"><div class="aic-saving">R140K pa (growing)</div><span class="tag t-g">LIVE</span></div>
+      </div>
+
+      <div class="ai-cap">
+        <div class="aic-phase">FY2026</div>
+        <div class="aic-icon">🔄</div>
+        <div class="aic-title">ITSM Process Automation</div>
+        <div class="aic-desc">Ticket routing automation (ML classifier), SLA breach auto-notification (IT Manager, then CIO at defined thresholds), automatic problem record creation from recurring P2/P3 patterns, KEDB article suggestion triggered by ticket category, PIR action tracker auto-reminder at 30/60 days.</div>
+        <div class="aic-metrics">
+          <span class="aic-m">ML routing</span><span class="aic-m">Auto-escalation</span><span class="aic-m">PIR tracker</span>
+        </div>
+        <div class="aic-foot"><div class="aic-saving">MTTR -30% est.</div><span class="tag t-c">FY2026</span></div>
+      </div>
+
+      <div class="ai-cap">
+        <div class="aic-phase">FY2026</div>
+        <div class="aic-icon">📊</div>
+        <div class="aic-title">Reporting & Analytics Automation</div>
+        <div class="aic-desc">Weekly KPI dashboard auto-generated from ITSM + Azure Monitor + Sentinel + Intune data. Monthly CIO report data pre-populated by Power BI automation. Anomaly narrative auto-drafted for IT Ops Analyst review. Saves ~20 hrs/month of manual data compilation.</div>
+        <div class="aic-metrics">
+          <span class="aic-m">~20 hrs/mo saved</span><span class="aic-m">Power BI auto</span><span class="aic-m">CIO-ready data</span>
+        </div>
+        <div class="aic-foot"><div class="aic-saving">~R80K pa equivalent</div><span class="tag t-c">FY2026</span></div>
+      </div>
+
+      <div class="ai-cap">
+        <div class="aic-phase">FY2026</div>
+        <div class="aic-icon">🏗</div>
+        <div class="aic-title">Infrastructure as Code Provisioning</div>
+        <div class="aic-desc">Bicep/Terraform templates replace all manual Azure provisioning. New environments deployed via Azure DevOps pipeline in minutes. Configuration drift detected and remediated automatically via Azure Policy. Zero manual Azure portal provisioning for standard workloads by H2 2026.</div>
+        <div class="aic-metrics">
+          <span class="aic-m">Bicep/Terraform</span><span class="aic-m">Zero manual prov.</span><span class="aic-m">Drift detection</span>
+        </div>
+        <div class="aic-foot"><div class="aic-saving">~R240K pa est.</div><span class="tag t-c">H1 2026</span></div>
+      </div>
+
+      <div class="ai-cap">
+        <div class="aic-phase">FY2025–26</div>
+        <div class="aic-icon">📋</div>
+        <div class="aic-title">Compliance & Audit Automation</div>
+        <div class="aic-desc">Azure Policy enforces tagging, location, and security controls on every resource automatically. ISO 27001 evidence collection automated from M365 Purview audit logs. Quarterly access rights review auto-generates report for Security Administrator approval workflow. POPIA data mapping kept current via automated scans.</div>
+        <div class="aic-metrics">
+          <span class="aic-m">Azure Policy</span><span class="aic-m">ISO evidence auto</span><span class="aic-m">Access review</span>
+        </div>
+        <div class="aic-foot"><div class="aic-saving">Audit readiness</div><span class="tag t-v">IN PROGRESS</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span class="ph-t">Power Automate — Workflow Inventory</span><span class="ph-b">ACTIVE + PIPELINE</span></div>
+      <div style="overflow-x:auto;">
+        <table class="dt">
+          <thead><tr><th>Workflow</th><th>Tool</th><th>Trigger</th><th>Action</th><th>Hours Saved/mo</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td class="td-p">Dev/Test VM Shutdown</td><td class="td-m">Azure Automation</td><td>Scheduled (18:00 weekdays)</td><td>Stop all tagged dev/test VMs</td><td class="td-m">8 hrs</td><td><span class="tag t-g">LIVE</span></td></tr>
+            <tr><td class="td-p">Orphan Resource Cleanup</td><td class="td-m">Azure Automation</td><td>Monthly schedule</td><td>Identify + flag untagged resources for approval</td><td class="td-m">4 hrs</td><td><span class="tag t-g">LIVE</span></td></tr>
+            <tr><td class="td-p">Budget Alert → Teams</td><td class="td-m">Azure Monitor + PA</td><td>Budget % threshold</td><td>Teams notification to IT Manager + Finance</td><td class="td-m">2 hrs</td><td><span class="tag t-g">LIVE</span></td></tr>
+            <tr><td class="td-p">Backup Failure Alert</td><td class="td-m">Azure Backup + PA</td><td>Backup job failure</td><td>Teams P2 ticket + IT Manager alert</td><td class="td-m">3 hrs</td><td><span class="tag t-g">LIVE</span></td></tr>
+            <tr><td class="td-p">JML — Leaver Trigger</td><td class="td-m">HR API + PA + Entra</td><td>HR departure record</td><td>Disable account + reclaim licence + notify manager</td><td class="td-m">60 hrs</td><td><span class="tag t-v">Q3 2025</span></td></tr>
+            <tr><td class="td-p">SLA Breach Notification</td><td class="td-m">ITSM + PA</td><td>SLA timer breach</td><td>Alert IT Manager + escalate to T3 automatically</td><td class="td-m">5 hrs</td><td><span class="tag t-v">Q3 2025</span></td></tr>
+            <tr><td class="td-p">Weekly KPI Compilation</td><td class="td-m">Power BI + PA</td><td>Friday 17:00</td><td>Aggregate metrics → publish dashboard → notify team</td><td class="td-m">20 hrs</td><td><span class="tag t-c">FY2026</span></td></tr>
+            <tr><td class="td-p">DR Runbook Reminder</td><td class="td-m">PA + ITSM</td><td>Post-CAB closure trigger</td><td>Assign runbook review task to Infra Lead</td><td class="td-m">3 hrs</td><td><span class="tag t-v">Active</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     06 — COPILOT & PRODUCTIVITY
+══════════════════════════════════════════════════ -->
+<div class="tab" id="tab-copilot">
+  <div class="ch">
+    <div class="ch-kicker">Chapter 06 · Consultant Productivity Transformation</div>
+    <h2 class="ch-title">Microsoft 365 <span class="acc">Copilot</span> & AI Productivity</h2>
+    <p class="ch-sub">ACG's Microsoft 365 E5 licence is the foundation for Copilot deployment. For a consulting firm where every hour of consultant time is billable, AI-assisted productivity is not a quality-of-life enhancement — it is a revenue multiplier.</p>
+  </div>
+  <div class="canvas">
+    <div class="g g4 sp">
+      <div class="card" style="--accent:var(--violet);"><div class="c-label">Consultant Hours/Week</div><div class="c-value" style="color:var(--violet3);">40+</div><div class="c-meta">Per consultant</div><div class="c-delta cd-v">Copilot targets 10% reclaim</div></div>
+      <div class="card" style="--accent:var(--green2);"><div class="c-label">Hours Reclaimed (FY2026)</div><div class="c-value" style="color:var(--green3);">4hr</div><div class="c-meta">Per consultant per week est.</div><div class="c-delta cd-g">12,000 hrs/week at scale</div></div>
+      <div class="card" style="--accent:var(--cyan);"><div class="c-label">Revenue Value (FY2026)</div><div class="c-value" style="color:var(--cyan3);">R6M+</div><div class="c-meta">Estimated pa productivity gain</div><div class="c-delta cd-v">At standard billing rates</div></div>
+      <div class="card" style="--accent:var(--amber2);"><div class="c-label">M365 E5 AI Features</div><div class="c-value" style="color:var(--amber3);">12+</div><div class="c-meta">AI capabilities in current licence</div><div class="c-delta cd-a">Deployment phased</div></div>
+    </div>
+
+    <div class="g g21 sp2">
+      <div>
+        <div class="panel sp">
+          <div class="ph"><span class="ph-t">Microsoft 365 Copilot — Deployment Plan</span><span class="ph-b">FY2025–FY2026</span></div>
+          <div class="pb">
+            <table class="dt">
+              <thead><tr><th>Copilot Capability</th><th>Use Case at ACG</th><th>Target Users</th><th>Productivity Gain Est.</th><th>Deployment</th></tr></thead>
+              <tbody>
+                <tr><td class="td-p">Copilot in Teams Meetings</td><td>Auto-summary, action items, follow-up drafts from client meetings</td><td>All consultants</td><td class="td-m">~45 min/meeting saved</td><td><span class="tag t-v">FY2025 pilot</span></td></tr>
+                <tr><td class="td-p">Copilot in Outlook</td><td>Email summary, draft responses, thread analysis, meeting prep</td><td>All users</td><td class="td-m">~60 min/day</td><td><span class="tag t-v">FY2025 pilot</span></td></tr>
+                <tr><td class="td-p">Copilot in Word</td><td>Proposal drafting, report structuring, executive summary generation</td><td>Consultants + managers</td><td class="td-m">~2-3 hrs/document</td><td><span class="tag t-c">FY2026</span></td></tr>
+                <tr><td class="td-p">Copilot in PowerPoint</td><td>Deck generation from Word briefs; presentation narrative; client slide decks</td><td>Senior consultants</td><td class="td-m">~4 hrs/deck</td><td><span class="tag t-c">FY2026</span></td></tr>
+                <tr><td class="td-p">Copilot in Excel</td><td>Financial modelling assistance, data analysis, formula explanation</td><td>Finance + analytics consultants</td><td class="td-m">~90 min/model</td><td><span class="tag t-c">FY2026</span></td></tr>
+                <tr><td class="td-p">Microsoft 365 Chat (BizChat)</td><td>Cross-app search and synthesis across emails, meetings, documents, and Teams</td><td>All users</td><td class="td-m">~30 min/day</td><td><span class="tag t-c">FY2026</span></td></tr>
+                <tr><td class="td-p">Copilot Studio (Custom Agents)</td><td>ACG-specific agents: proposal assistant, internal knowledge agent, HR policy bot</td><td>Selected power users</td><td class="td-m">High — use-case specific</td><td><span class="tag t-a">FY2027</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="ph"><span class="ph-t">Copilot Pilot Programme — Structure</span></div>
+          <div class="pb">
+            <div class="tl-item">
+              <div class="tl-left"><div class="tl-dot" style="border-color:var(--violet2);"></div><div class="tl-line"></div></div>
+              <div class="tl-body"><div class="tl-when">Q3 2025 — 6 weeks</div><div class="tl-title">Pilot Group (50 users)</div><div class="tl-desc">Senior consultants, managers, and IT team. Structured use cases. Weekly CSAT and productivity measurement. Baseline vs Copilot time tracking.</div></div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-left"><div class="tl-dot" style="border-color:var(--violet2);"></div><div class="tl-line"></div></div>
+              <div class="tl-body"><div class="tl-when">Q4 2025</div><div class="tl-title">Pilot Evaluation & Business Case</div><div class="tl-desc">Productivity data analysed. ROI calculated against Microsoft Copilot licence cost. Adoption patterns identified. Rollout plan presented to CIO.</div></div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-left"><div class="tl-dot" style="border-color:var(--cyan2);"></div><div class="tl-line"></div></div>
+              <div class="tl-body"><div class="tl-when">H1 2026</div><div class="tl-title">Full Rollout (all consultants)</div><div class="tl-desc">Copilot for Teams and Outlook to all 3,000 consultants. Onboarding programme. Prompt library for ACG consulting use cases. IT support trained for Copilot queries.</div></div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-left"><div class="tl-dot" style="border-color:var(--cyan2);"></div></div>
+              <div class="tl-body"><div class="tl-when">FY2027</div><div class="tl-title">Custom Copilot Studio Agents</div><div class="tl-desc">ACG-specific AI agents built on Copilot Studio. Proposal generator trained on ACG's historical proposals. Internal knowledge agent connected to ACG IP and methodology library.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel sp">
+          <div class="ph"><span class="ph-t">AI Productivity Metrics</span></div>
+          <div class="pb">
+            <div class="mm"><span class="mm-l">Copilot pilot target users</span><span class="mm-v">50 (Q3 2025)</span></div>
+            <div class="mm"><span class="mm-l">Full rollout target</span><span class="mm-v">3,000 consultants</span></div>
+            <div class="mm"><span class="mm-l">Productivity gain target</span><span class="mm-v" style="color:var(--violet3);">4 hrs/user/week</span></div>
+            <div class="mm"><span class="mm-l">Revenue value (est.)</span><span class="mm-v" style="color:var(--green3);">R6M+ pa</span></div>
+            <div class="mm"><span class="mm-l">CSAT impact target</span><span class="mm-v">+0.2 pts (less admin)</span></div>
+            <div class="mm"><span class="mm-l">Adoption target FY2026</span><span class="mm-v">>70% weekly active</span></div>
+          </div>
+        </div>
+
+        <div class="panel sp">
+          <div class="ph"><span class="ph-t">AI Features in Current M365 E5</span><span class="ph-b">NO EXTRA COST</span></div>
+          <div class="pb">
+            <div class="gov-row">
+              <div class="gov-icon" style="background:var(--vio-ll);">🛡</div>
+              <div class="gov-body"><div class="gov-title">Defender XDR — AI-powered threat correlation</div><div class="gov-desc">Already licensed. Cross-domain incident correlation using AI. Reduces analyst investigation time.</div></div>
+              <div class="gov-status"><span class="tag t-g">ACTIVE</span></div>
+            </div>
+            <div class="gov-row">
+              <div class="gov-icon" style="background:var(--vio-ll);">📊</div>
+              <div class="gov-body"><div class="gov-title">Sentinel — ML analytics rules</div><div class="gov-desc">AI-generated analytics rules that adapt to ACG's specific alert patterns over time.</div></div>
+              <div class="gov-status"><span class="tag t-g">ACTIVE</span></div>
+            </div>
+            <div class="gov-row">
+              <div class="gov-icon" style="background:var(--vio-ll);">🔒</div>
+              <div class="gov-body"><div class="gov-title">Entra ID Protection — Risk-based access</div><div class="gov-desc">ML-evaluated sign-in risk. High-risk sign-ins automatically challenged regardless of CA policy.</div></div>
+              <div class="gov-status"><span class="tag t-g">ACTIVE</span></div>
+            </div>
+            <div class="gov-row">
+              <div class="gov-icon" style="background:var(--vio-ll);">📝</div>
+              <div class="gov-body"><div class="gov-title">Purview — AI content classification</div><div class="gov-desc">Sensitive information type detection across all M365 content. POPIA data classification auto-applied.</div></div>
+              <div class="gov-status"><span class="tag t-v">DEPLOYING</span></div>
+            </div>
+            <div class="gov-row">
+              <div class="gov-icon" style="background:var(--vio-ll);">📈</div>
+              <div class="gov-body"><div class="gov-title">Viva Insights — Productivity analytics</div><div class="gov-desc">Meeting load, focus time, and collaboration pattern analysis for team and individual wellbeing.</div></div>
+              <div class="gov-status"><span class="tag t-a">PILOT</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="co co-v">
+          <div class="co-h">The Copilot Business Case</div>
+          <div class="co-b">At ACG's standard consulting billing rate, reclaiming 4 hours per consultant per week across 3,000 consultants is the equivalent of adding ~36 full-time consultants to the firm — without hiring. The Microsoft Copilot licence cost is a fraction of that value. This is the most compelling single IT investment ACG can make in FY2026.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     07 — ROADMAP
+══════════════════════════════════════════════════ -->
+<div class="tab" id="tab-roadmap">
+  <div class="ch">
+    <div class="ch-kicker">Chapter 07 · Programme Roadmap</div>
+    <h2 class="ch-title">Automation <span class="acc">Roadmap</span> FY2025–FY2028</h2>
+    <p class="ch-sub">Four years. Three waves. One trajectory: from a team that manages systems manually to a team that governs systems that manage themselves.</p>
+  </div>
+  <div class="canvas">
+    <div class="g g4 sp2" style="gap:0.8rem;">
+      <div class="phase-block">
+        <div class="pb-top-bar" style="background:linear-gradient(90deg,var(--green),var(--green2));"></div>
+        <div class="pb-yr">FY2025</div>
+        <div class="pb-phase" style="color:var(--green3);">AUTOMATE THE OBVIOUS</div>
+        <div class="pb-theme">Foundation automation — eliminate the most painful manual toil</div>
+        <div class="pb-invest"><span style="color:var(--green3);">Investment: R0.4M</span> (within existing budget)</div>
+        <div class="dv" style="margin:0.6rem 0;"></div>
+        <div class="pb-items">
+          <div class="pbi">Teams self-service bot (CSI-001)</div>
+          <div class="pbi">JML HR integration (CSI-002)</div>
+          <div class="pbi">Dev/Test shutdown (done ✓)</div>
+          <div class="pbi">SSPR full deployment (done ✓)</div>
+          <div class="pbi">Azure Monitor live dashboard</div>
+          <div class="pbi">Copilot pilot (50 users)</div>
+        </div>
+      </div>
+
+      <div class="phase-block">
+        <div class="pb-top-bar" style="background:linear-gradient(90deg,var(--violet),var(--violet2));"></div>
+        <div class="pb-yr">FY2026</div>
+        <div class="pb-phase" style="color:var(--violet3);">INTELLIGENT OPERATIONS</div>
+        <div class="pb-theme">AI and ML transform monitoring, security, and service delivery</div>
+        <div class="pb-invest"><span style="color:var(--violet3);">Investment: ~R2.8M</span></div>
+        <div class="dv" style="margin:0.6rem 0;"></div>
+        <div class="pb-items">
+          <div class="pbi">SOAR — 65% auto-resolution</div>
+          <div class="pbi">Infrastructure as Code (Bicep)</div>
+          <div class="pbi">Incident ML auto-routing</div>
+          <div class="pbi">Copilot full rollout (3,000)</div>
+          <div class="pbi">Predictive capacity AI</div>
+          <div class="pbi">Reporting automation</div>
+          <div class="pbi">Azure anomaly detection AI</div>
+        </div>
+      </div>
+
+      <div class="phase-block">
+        <div class="pb-top-bar" style="background:linear-gradient(90deg,var(--cyan),var(--cyan2));"></div>
+        <div class="pb-yr">FY2027</div>
+        <div class="pb-phase" style="color:var(--cyan3);">AUTONOMOUS SYSTEMS</div>
+        <div class="pb-theme">Self-healing infrastructure and AI-native operations</div>
+        <div class="pb-invest"><span style="color:var(--cyan3);">Investment: ~R2.4M</span></div>
+        <div class="dv" style="margin:0.6rem 0;"></div>
+        <div class="pb-items">
+          <div class="pbi">Self-healing endpoints</div>
+          <div class="pbi">AI-native Tier 1 service desk</div>
+          <div class="pbi">Cross-domain AI correlation</div>
+          <div class="pbi">Copilot Studio custom agents</div>
+          <div class="pbi">Zero-touch change deployment</div>
+          <div class="pbi">Autonomous security response</div>
+          <div class="pbi">Predictive incident prevention</div>
+        </div>
+      </div>
+
+      <div class="phase-block" style="border-color:rgba(255,255,255,0.1);">
+        <div class="pb-top-bar" style="background:linear-gradient(90deg,rgba(255,255,255,0.2),transparent);"></div>
+        <div class="pb-yr">FY2028</div>
+        <div class="pb-phase" style="color:var(--text2);">INNOVATION PLATFORM</div>
+        <div class="pb-theme">IT as revenue enabler — automation freeing capacity for business value creation</div>
+        <div class="pb-invest"><span style="color:var(--text2);">Investment: ~R1.8M</span></div>
+        <div class="dv" style="margin:0.6rem 0;"></div>
+        <div class="pb-items">
+          <div class="pbi" style="color:var(--text3);">AI innovation budget (team)</div>
+          <div class="pbi" style="color:var(--text3);">Digital product automation</div>
+          <div class="pbi" style="color:var(--text3);">Industry AI benchmarking</div>
+          <div class="pbi" style="color:var(--text3);">Consulting AI enablement</div>
+          <div class="pbi" style="color:var(--text3);">Technology leadership recognition</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span class="ph-t">Programme Investment & Return Summary</span></div>
+      <div class="pb">
+        <table class="dt">
+          <thead><tr><th>Year</th><th>Programme Theme</th><th>Investment</th><th>Efficiency Value</th><th>Security Value</th><th>Revenue Value</th><th>Cumulative ROI</th></tr></thead>
+          <tbody>
+            <tr><td class="td-p" style="color:var(--green3);">FY2025</td><td>Automate the Obvious</td><td class="td-m">R0.4M</td><td class="td-m" style="color:var(--green3);">R0.8M (savings)</td><td class="td-m">R2M+ (risk avoided)</td><td class="td-m">—</td><td class="td-m" style="color:var(--green3);">Positive Y1</td></tr>
+            <tr><td class="td-p" style="color:var(--violet3);">FY2026</td><td>Intelligent Operations</td><td class="td-m">R2.8M</td><td class="td-m" style="color:var(--violet3);">R2.4M (auto efficiency)</td><td class="td-m">R4M+ (SOAR/ZTA)</td><td class="td-m" style="color:var(--violet3);">R6M+ (Copilot)</td><td class="td-m" style="color:var(--violet3);">Strong positive</td></tr>
+            <tr><td class="td-p" style="color:var(--cyan3);">FY2027</td><td>Autonomous Systems</td><td class="td-m">R2.4M</td><td class="td-m" style="color:var(--cyan3);">R4.8M (autonomous ops)</td><td class="td-m">R8M+ (avoided)</td><td class="td-m" style="color:var(--cyan3);">R8M+ (Copilot full)</td><td class="td-m" style="color:var(--cyan3);">High positive</td></tr>
+            <tr><td class="td-p">FY2028</td><td>Innovation Platform</td><td class="td-m">R1.8M</td><td class="td-m">Ongoing gains</td><td class="td-m">Sustained</td><td class="td-m">Revenue enablement</td><td class="td-m">Programme IRR &gt;300%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     08 — AI GOVERNANCE
+══════════════════════════════════════════════════ -->
+<div class="tab" id="tab-governance-ai">
+  <div class="ch">
+    <div class="ch-kicker">Chapter 08 · Responsible AI</div>
+    <h2 class="ch-title">AI <span class="acc">Governance</span> Framework</h2>
+    <p class="ch-sub">AI without governance is a liability. ACG's AI governance framework ensures every AI deployment is explainable, auditable, ethically sound, secure, and aligned with ACG's values. We deploy AI with confidence because we have thought carefully about what could go wrong.</p>
+  </div>
+  <div class="canvas">
+    <div class="g g4 sp">
+      <div class="card" style="--accent:var(--violet);"><div class="c-label">AI Governance Principles</div><div class="c-value" style="color:var(--violet3);">6</div><div class="c-meta">Governing all AI deployments</div><div class="c-delta cd-v">Non-negotiable</div></div>
+      <div class="card" style="--accent:var(--cyan);"><div class="c-label">Copilot Data Boundary</div><div class="c-value" style="color:var(--cyan3);">M365</div><div class="c-meta">ACG data stays in tenant</div><div class="c-delta cd-v">Zero training on ACG data</div></div>
+      <div class="card" style="--accent:var(--green2);"><div class="c-label">Human Override</div><div class="c-value" style="color:var(--green3);">100%</div><div class="c-meta">All AI actions overrideable</div><div class="c-delta cd-g">Human always has final say</div></div>
+      <div class="card" style="--accent:var(--amber2);"><div class="c-label">AI Audit Trail</div><div class="c-value" style="color:var(--amber3);">Full</div><div class="c-meta">All automated actions logged</div><div class="c-delta cd-a">POPIA compliant</div></div>
+    </div>
+
+    <div class="g g2 sp2">
+      <div>
+        <div class="panel sp">
+          <div class="ph"><span class="ph-t">Six AI Governance Principles</span><span class="ph-b">NON-NEGOTIABLE</span></div>
+          <div class="pb">
+            <div class="gov-row">
+              <div class="gov-icon" style="background:var(--vio-ll);">🔍</div>
+              <div class="gov-body">
+                <div class="gov-title">I. Explainability — Every AI decision must be explainable</div>
+                <div class="gov-desc">If ACG cannot explain why an AI system made a decision to the affected person or to a regulator, that AI system cannot be deployed in a decision-making role. Black-box AI is not deployed for access decisions, incident priority, or any user-affecting outcome.</div>
+              </div>
+            </div>
+            <div class="gov-row">
+              <div class="gov-icon" style="background:var(--vio-ll);">👤</div>
+              <div class="gov-body">
+                <div class="gov-title">II. Human Override — AI recommends; humans decide for consequential actions</div>
+                <div class="gov-desc">For any AI action that affects access rights, data, employment, or security posture: a human can override. The AI provides the recommendation and the evidence. The human provides the authorisation. There are no fully autonomous consequential decisions.</div>
+              </div>
+            </div>
+            <div class="gov-row">
+              <div class="gov-icon" style="background:var(--vio-ll);">🔒</div>
+              <div class="gov-body">
+                <div class="gov-title">III. Data Sovereignty — ACG data does not train external AI models</div>
+                <div class="gov-desc">Microsoft 365 Copilot operates within ACG's M365 tenant. ACG's data is not used to train Microsoft's foundation models. This is contractually confirmed with Microsoft and reviewed annually. No employee data, client data, or IP is processed by AI systems outside ACG's data boundary without explicit consent.</div>
+              </div>
+            </div>
+            <div class="gov-row">
+              <div class="gov-icon" style="background:var(--vio-ll);">📋</div>
+              <div class="gov-body">
+                <div class="gov-title">IV. Auditability — All AI actions are logged and auditable</div>
+                <div class="gov-desc">Every automated action triggered by AI — account suspension, alert resolution, ticket routing — is logged in the ITSM and/or Microsoft Purview audit log. Any AI-driven action can be reviewed, reversed, and reported on. Audit logs retained for 2 years minimum (POPIA aligned).</div>
+              </div>
+            </div>
+            <div class="gov-row">
+              <div class="gov-icon" style="background:var(--vio-ll);">⚖</div>
+              <div class="gov-body">
+                <div class="gov-title">V. Fairness — AI systems are monitored for bias</div>
+                <div class="gov-desc">Any AI system that affects individuals (routing, prioritisation, access) is reviewed quarterly for bias patterns. If an AI system demonstrably disadvantages any group of users, it is suspended until the root cause is resolved.</div>
+              </div>
+            </div>
+            <div class="gov-row">
+              <div class="gov-icon" style="background:var(--vio-ll);">🛡</div>
+              <div class="gov-body">
+                <div class="gov-title">VI. Security — AI systems are subject to the same security standards as all IT systems</div>
+                <div class="gov-desc">AI deployments undergo security review before deployment. Credentials and API keys used by AI systems are managed via PAM. AI systems do not have standing elevated access. All AI systems are included in the vulnerability management programme.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel sp">
+          <div class="ph"><span class="ph-t">Microsoft 365 Copilot Governance</span><span class="ph-b">DATA BOUNDARY</span></div>
+          <div class="pb">
+            <div class="co co-v">
+              <div class="co-h">What Copilot Can Access</div>
+              <div class="co-b">Only content the user has permission to access in M365. Copilot cannot access data the user cannot. It is bounded by ACG's existing Microsoft 365 permissions model. No new data access is created by Copilot deployment.</div>
+            </div>
+            <div class="co co-g">
+              <div class="co-h">What Copilot Cannot Do</div>
+              <div class="co-b">Copilot cannot send email autonomously, share documents, create external access, or take any action outside a human-initiated interaction. Every Copilot output is a draft, suggestion, or summary — not an autonomous action.</div>
+            </div>
+            <div class="co co-a">
+              <div class="co-h">Copilot Usage Policy</div>
+              <div class="co-b">All users must complete the 30-minute Copilot awareness module before access is granted. Client data must not be entered into Copilot unless the client is aware. Copilot outputs must be reviewed before sending externally. Policy reviewed annually.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel sp">
+          <div class="ph"><span class="ph-t">AI Governance Cadence</span></div>
+          <div class="pb">
+            <div class="mm"><span class="mm-l">AI system review</span><span class="mm-v">Quarterly</span></div>
+            <div class="mm"><span class="mm-l">SOAR playbook audit</span><span class="mm-v">Monthly</span></div>
+            <div class="mm"><span class="mm-l">Bot conversation review</span><span class="mm-v">Monthly (sample)</span></div>
+            <div class="mm"><span class="mm-l">Copilot usage analytics</span><span class="mm-v">Monthly</span></div>
+            <div class="mm"><span class="mm-l">Bias review</span><span class="mm-v">Quarterly</span></div>
+            <div class="mm"><span class="mm-l">AI policy review</span><span class="mm-v">Annual</span></div>
+            <div class="mm"><span class="mm-l">Data boundary audit</span><span class="mm-v">Annual (Microsoft)</span></div>
+          </div>
+        </div>
+
+        <div style="border:1px solid var(--vio-b);padding:2rem;background:var(--vio-ll);border-radius:4px;">
+          <div style="font-family:var(--mono);font-size:0.54rem;color:var(--violet2);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:0.9rem;">Programme Closing Statement</div>
+          <p style="font-family:var(--display);font-style:italic;font-size:1rem;color:var(--text);line-height:1.7;margin-bottom:0.8rem;">"We are not automating IT to remove people from it. We are automating IT so that the people in it spend their time on things that matter — decisions that require judgment, relationships that require trust, improvements that require creativity. The machine handles the rest."</p>
+          <div style="font-family:var(--mono);font-size:0.56rem;color:var(--violet3);">— Fictional quote, Senior IT Infrastructure & Support Manager (in-story role) · Aureon Consulting Group · 2025 · Written by Divan Gerber</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /shell -->
+
+<!-- ══════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="sf-l">ACG AI Strategy</div>
+  <div class="sf-r">
+    <div>AUREON CONSULTING GROUP · ENTERPRISE IT AUTOMATION & AI ENABLEMENT STRATEGY</div>
+    <div>Prepared by Divan Gerber (fictional role: Senior IT Infrastructure & Support Manager) · FY2025–FY2028</div>
+    <div id="sfdt">INTERNAL STRATEGY · VERSION 1.0</div>
+  </div>
+</footer>
+
+<script>
+// ── DATE ──────────────────────────────────────────
+const now = new Date();
+const ds = now.toLocaleDateString('en-ZA',{day:'2-digit',month:'long',year:'numeric'}).toUpperCase();
+document.getElementById('live-date').textContent = ds;
+document.getElementById('sfdt').textContent = ds + '  ·  INTERNAL · v1.0';
+
+// ── TABS ──────────────────────────────────────────
+document.querySelectorAll('.nb').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const t = btn.dataset.tab;
+    document.querySelectorAll('.nb').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + t).classList.add('active');
+    document.querySelector('.term-nav').scrollIntoView({behavior:'smooth',block:'start'});
+    setTimeout(() => animateBars(document.getElementById('tab-' + t)), 60);
+  });
+});
+
+// ── ANIMATE ───────────────────────────────────────
+function animateBars(panel) {
+  panel.querySelectorAll('.ab-fill, .c-value').forEach(el => {
+    if (el.classList.contains('ab-fill')) {
+      const w = el.style.width;
+      el.style.width = '0';
+      requestAnimationFrame(() => setTimeout(() => { el.style.width = w; }, 10));
+    }
+  });
+}
+setTimeout(() => animateBars(document.getElementById('tab-vision')), 300);
+</script>
+
+<section id="about-this-portfolio" style="max-width:700px;margin:40px auto;padding:0 16px;font-family:Arial, Helvetica, sans-serif;color:#ddd;line-height:1.6;">
+  <h2 style="color:#7C3AED;">About This Portfolio</h2>
+  <p>
+    This page is a self-directed learning project built to demonstrate practical IT automation
+    and AI enablement strategy capability. "Aureon Consulting Group (ACG)" is a fictional
+    company created for this exercise — no real organization, employee, investment figure, or
+    AI governance decision is represented here. The "Senior IT Infrastructure &amp; Support
+    Manager" title and the "Programme Closing Statement" quote attributed to it are fictional
+    in-story content, not a role I have held or words I have spoken in that capacity.
+  </p>
+  <p>
+    The AI vision, current-state assessment, AIOps design, Copilot rollout, AI service desk,
+    workflow automation, AI governance, and roadmap sections reflect independent research into
+    real enterprise IT automation and AI enablement practice, applied to a simulated
+    environment. None of the investments, ROI figures, or governance reviews shown represent
+    actual organizational activity.
+  </p>
+  <p style="font-weight:700;">Prepared by: Divan Gerber — Independent Portfolio Exercise</p>
+</section>
+</body>
+</html>
